@@ -168,20 +168,32 @@
         </div>
       </a>
 
-      <!-- 連結 2：Instagram 正式連結 -->
-      <a href="https://www.instagram.com/soy_0711/" target="_blank" rel="noopener noreferrer"
-         class="link-card block bg-oatmeal/75 hover:bg-oatmeal border border-oatmealDark rounded-2xl p-4 shadow-card group">
-        <div class="flex items-center gap-4">
-          <div class="w-11 h-11 rounded-xl bg-cream text-cocoa flex items-center justify-center shrink-0 border border-oatmealDark group-hover:border-caramel/40 transition-colors">
-            <i class="fa-brands fa-instagram text-xl text-[#C13584]"></i>
+      <!-- 連結 2 & 3：Instagram 與 Threads 雙欄並排 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Instagram 正式連結 -->
+        <a href="https://www.instagram.com/soy_0711/" target="_blank" rel="noopener noreferrer"
+           class="link-card flex items-center gap-3.5 bg-oatmeal/75 hover:bg-oatmeal border border-oatmealDark rounded-2xl p-4 shadow-card group">
+          <div class="w-10 h-10 rounded-xl bg-cream text-cocoa flex items-center justify-center shrink-0 border border-oatmealDark group-hover:border-caramel/40 transition-colors">
+            <i class="fa-brands fa-instagram text-lg text-[#C13584]"></i>
           </div>
-          <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-sm sm:text-base text-cocoa truncate">Instagram</h3>
-            <p class="text-xs text-cocoaLight truncate">日常限動與圖文 (@soy_0711)</p>
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-sm text-cocoa truncate">Instagram</div>
+            <div class="text-[11px] text-cocoaLight truncate">日常限動與圖文 (@soy_0711)</div>
           </div>
-          <i class="fa-solid fa-arrow-up-right-from-square text-cocoaLight/60 group-hover:text-caramel transition-colors text-sm"></i>
-        </div>
-      </a>
+        </a>
+
+        <!-- Threads 正式連結 -->
+        <a href="https://www.threads.com/@soy_0711?hl=zh-tw" target="_blank" rel="noopener noreferrer"
+           class="link-card flex items-center gap-3.5 bg-oatmeal/75 hover:bg-oatmeal border border-oatmealDark rounded-2xl p-4 shadow-card group">
+          <div class="w-10 h-10 rounded-xl bg-cream text-cocoa flex items-center justify-center shrink-0 border border-oatmealDark group-hover:border-caramel/40 transition-colors">
+            <i class="fa-brands fa-threads text-lg text-cocoa"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="font-bold text-sm text-cocoa truncate">Threads</div>
+            <div class="text-[11px] text-cocoaLight truncate">碎碎念與即時互動 (@soy_0711)</div>
+          </div>
+        </a>
+      </div>
 
       <!-- 連結 5：實體＆線上選物店預告卡片 -->
       <div onclick="showToast('選物店正在用心籌備中，敬請期待開幕通知 ✨')"
