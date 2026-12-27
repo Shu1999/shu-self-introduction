@@ -1,12 +1,519 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>shu-self-introduction</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soy / 小芋薯｜SoyTV 的生活放送</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts：Noto Sans TC 思源黑體與 Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- 載入 Font Awesome 圖示庫 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    // 自訂 Tailwind 奶油白文青風色票與字體設定
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',       // 奶油白主背景
+            oatmeal: '#F2ECE1',     // 燕麥色卡片底色
+            oatmealDark: '#E6DDD0', // 邊框與懸停底色
+            cocoa: '#4A3F35',       // 暖可可深棕主文字
+            cocoaLight: '#7D6E60',  // 柔和淺棕次要文字
+            caramel: '#C88A55',     // 焦糖暖橘強調色
+            caramelDark: '#B07442', // 焦糖深色懸停
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(74, 63, 53, 0.08)',
+            'card': '0 4px 20px -4px rgba(74, 63, 53, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 平滑捲動與自訂捲軸 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF7F2;
+      color: #4A3F35;
+      /* 細膩的暖色紙張質感點綴 */
+      background-image: radial-gradient(#E6DDD0 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+    }
+    /* 按鈕微互動動畫 */
+    .link-card {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .link-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(74, 63, 53, 0.12);
+    }
+    .link-card:active {
+      transform: translateY(0px) scale(0.99);
+    }
+    /* 留言進場淡入動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
 </head>
-<body>
-  <h1>shu-self-introduction</h1>
-  <p>測試首頁：環境已準備好，內容與設計之後再由你決定。</p>
+<body class="min-h-screen antialiased selection:bg-caramel/20 selection:text-cocoa">
+
+  <!-- 頂部通知提示框 (替代 alert，用於複製信箱或留言提示) -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3">
+    <div class="bg-cocoa text-cream px-5 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2.5">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-caramel"></i>
+      <span id="toast-message">已複製到剪貼簿！</span>
+    </div>
+  </div>
+
+  <!-- 主容器：手機優先、桌面置中最大寬度 560px -->
+  <main class="max-w-[560px] mx-auto px-5 py-10 sm:py-14 space-y-8">
+
+    <!-- ==========================================
+         1. 個人檔案卡片 (Header / Profile Card)
+         ========================================== -->
+    <header class="bg-oatmeal/85 backdrop-blur-sm border border-oatmealDark rounded-3xl p-7 sm:p-8 shadow-soft text-center relative overflow-hidden">
+      <!-- 裝飾性右上角柔光圓圈 -->
+      <div class="absolute -top-12 -right-12 w-36 h-36 bg-caramel/10 rounded-full blur-2xl pointer-events-none"></div>
+
+      <!-- 頭像區塊：未來若有個人照片，可取消下方 <img> 註解並換上圖片網址 -->
+      <div class="relative inline-block mb-4">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-cream border-4 border-white shadow-card flex flex-col items-center justify-center mx-auto overflow-hidden relative group">
+          <!-- 【更換頭像教學】將下方 <img> 取消註解，並填入你的頭像圖片連結即可替換預設圖示 -->
+          <!-- <img src="你的頭像圖片網址.jpg" alt="Soy / 小芋薯" class="w-full h-full object-cover"> -->
+          <i class="fa-solid fa-video text-caramel text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform"></i>
+          <span class="text-xs font-bold tracking-widest text-cocoa">SOY</span>
+        </div>
+        <!-- 狀態小徽章 -->
+        <span class="absolute bottom-1 right-1 bg-caramel text-white text-[11px] font-medium px-2.5 py-0.5 rounded-full shadow-sm border-2 border-cream">
+          Vlog 拍攝中
+        </span>
+      </div>
+
+      <!-- 顯示名稱與副標題 -->
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-cocoa">
+        Soy / 小芋薯
+      </h1>
+      <p class="text-xs sm:text-sm font-medium text-caramel mt-1.5 tracking-wide">
+        生活風格創作者 · Life Vlog · 選物與日常紀錄
+      </p>
+
+      <!-- 自我介紹文案 -->
+      <p class="text-sm sm:text-[15px] leading-relaxed text-cocoa/90 mt-4 max-w-md mx-auto">
+        嗨，我是 Soy（小芋薯）！主要分享生活風格、日常 Life Vlog，偶爾開箱包包、紀錄追星與動漫聖地巡禮的點滴。希望透過影像把平凡的每一天變成值得回味的片段。
+      </p>
+
+      <!-- 興趣與主題標籤 (Hashtags) -->
+      <div class="flex flex-wrap justify-center gap-2 mt-5">
+        <span class="px-3 py-1 bg-cream/90 border border-oatmealDark rounded-full text-xs text-cocoaLight font-medium">#生活風格</span>
+        <span class="px-3 py-1 bg-cream/90 border border-oatmealDark rounded-full text-xs text-cocoaLight font-medium">#LifeVlog</span>
+        <span class="px-3 py-1 bg-cream/90 border border-oatmealDark rounded-full text-xs text-cocoaLight font-medium">#包包開箱</span>
+        <span class="px-3 py-1 bg-cream/90 border border-oatmealDark rounded-full text-xs text-cocoaLight font-medium">#追星日常</span>
+        <span class="px-3 py-1 bg-cream/90 border border-oatmealDark rounded-full text-xs text-cocoaLight font-medium">#動漫聖地巡禮</span>
+        <span class="px-3 py-1 bg-caramel/15 border border-caramel/30 rounded-full text-xs text-caramelDark font-medium">#選物店籌備中</span>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         2. 精選頻道與社群連結 (Featured Links)
+         ========================================== -->
+    <section aria-label="頻道與社群連結" class="space-y-3.5">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-bold uppercase tracking-widest text-cocoaLight flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-caramel"></span>
+          頻道與社群傳送門
+        </h2>
+        <span class="text-xs text-cocoaLight/80">點擊前往探索</span>
+      </div>
+
+      <!-- 主打連結 1：YouTube 主頻道 (附帶更新時間徽章) -->
+      <a href="https://www.youtube.com/@lovelifelovesoy" target="_blank" rel="noopener noreferrer"
+         class="link-card block bg-white border-2 border-caramel/40 rounded-2xl p-4 sm:p-5 shadow-card relative overflow-hidden group">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-[#FF0000]/10 text-[#E62117] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <i class="fa-brands fa-youtube text-2xl"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-0.5">
+              <span class="font-bold text-base text-cocoa truncate">SoyTV 的生活放送</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-caramel text-white shadow-sm">
+                <i class="fa-regular fa-clock text-[10px]"></i> 每週五 20:00 更新
+              </span>
+            </div>
+            <p class="text-xs text-cocoaLight truncate">YouTube 主頻道 · 日常 Vlog、開箱與巡禮紀錄</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-cocoaLight/60 group-hover:text-caramel transition-colors text-sm"></i>
+        </div>
+      </a>
+
+      <!-- 連結 2：Instagram 正式連結 -->
+      <a href="https://www.instagram.com/soy_0711/" target="_blank" rel="noopener noreferrer"
+         class="link-card block bg-oatmeal/75 hover:bg-oatmeal border border-oatmealDark rounded-2xl p-4 shadow-card group">
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-cream text-cocoa flex items-center justify-center shrink-0 border border-oatmealDark group-hover:border-caramel/40 transition-colors">
+            <i class="fa-brands fa-instagram text-xl text-[#C13584]"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-sm sm:text-base text-cocoa truncate">Instagram</h3>
+            <p class="text-xs text-cocoaLight truncate">日常限動與圖文 (@soy_0711)</p>
+          </div>
+          <i class="fa-solid fa-arrow-up-right-from-square text-cocoaLight/60 group-hover:text-caramel transition-colors text-sm"></i>
+        </div>
+      </a>
+
+      <!-- 連結 5：實體＆線上選物店預告卡片 -->
+      <div onclick="showToast('選物店正在用心籌備中，敬請期待開幕通知 ✨')"
+           class="link-card cursor-pointer bg-gradient-to-r from-oatmeal to-[#EFE6D8] border border-dashed border-caramel/50 rounded-2xl p-4 shadow-card group">
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl bg-caramel/15 text-caramelDark flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-store text-lg"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-sm sm:text-base text-cocoa">實體＆線上選物店</h3>
+              <span class="px-2 py-0.5 text-[10px] font-bold bg-cocoa/10 text-cocoa rounded-md">籌備預告中</span>
+            </div>
+            <p class="text-xs text-cocoaLight mt-0.5 leading-snug">
+              KPOP / JPOP 專輯、小卡、動漫週邊與生活好物嚴選
+            </p>
+          </div>
+          <i class="fa-solid fa-wand-magic-sparkles text-caramel text-sm group-hover:rotate-12 transition-transform"></i>
+        </div>
+      </div>
+
+      <!-- 連結 6：商業合作 / 聯絡信箱按鈕 (點擊開啟視窗) -->
+      <button type="button" onclick="openContactModal()"
+              class="link-card w-full text-left bg-cocoa hover:bg-cocoa/95 text-cream rounded-2xl p-4 shadow-card flex items-center gap-4 group">
+        <div class="w-11 h-11 rounded-xl bg-white/10 text-caramel flex items-center justify-center shrink-0">
+          <i class="fa-regular fa-envelope text-lg"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-bold text-sm sm:text-base text-cream">商業合作 / 聯絡信箱</h3>
+          <p class="text-xs text-cream/75 truncate">點擊查看合作信箱或一鍵複製聯絡資訊</p>
+        </div>
+        <span class="text-xs bg-caramel text-white font-medium px-3 py-1.5 rounded-xl shrink-0 group-hover:bg-caramelDark transition-colors">
+          聯絡我
+        </span>
+      </button>
+    </section>
+
+    <!-- ==========================================
+         3. 互動式訪客留言板 (Cloudflare D1 雲端儲存)
+         ========================================== -->
+    <section id="guestbook" aria-label="訪客留言板" class="bg-oatmeal/85 border border-oatmealDark rounded-3xl p-6 sm:p-7 shadow-soft space-y-6">
+      <!-- 區塊標題 -->
+      <div class="flex items-center justify-between border-b border-oatmealDark pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-cocoa flex items-center gap-2">
+            <i class="fa-regular fa-comment-dots text-caramel"></i>
+            小芋薯的訪客留言板
+          </h2>
+          <p class="text-xs text-cocoaLight mt-0.5">看完影片或路過這裡，歡迎留句話打聲招呼！</p>
+        </div>
+        <span id="message-count" class="text-xs font-semibold bg-cream border border-oatmealDark text-cocoaLight px-3 py-1 rounded-full">
+          載入中…
+        </span>
+      </div>
+
+      <!-- 留言輸入表單 -->
+      <form id="guestbook-form" class="space-y-3.5 bg-cream/80 p-4 rounded-2xl border border-oatmealDark">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- 暱稱輸入 -->
+          <div>
+            <label for="visitor-name" class="block text-xs font-medium text-cocoaLight mb-1">你的暱稱</label>
+            <input type="text" id="visitor-name" maxlength="20" required placeholder="例如：路過的珍珠奶茶"
+                   class="w-full px-3.5 py-2 bg-white border border-oatmealDark rounded-xl text-sm text-cocoa placeholder:text-cocoaLight/50 focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all">
+          </div>
+
+          <!-- 心情/主題貼紙選擇 -->
+          <div>
+            <label for="visitor-mood" class="block text-xs font-medium text-cocoaLight mb-1">選擇心情貼紙</label>
+            <select id="visitor-mood"
+                    class="w-full px-3.5 py-2 bg-white border border-oatmealDark rounded-xl text-sm text-cocoa focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all">
+              <option value="🎬 喜歡 Vlog">🎬 喜歡 Vlog</option>
+              <option value="🎒 來看開箱">🎒 來看開箱</option>
+              <option value="✨ 路過打氣">✨ 路過打氣</option>
+              <option value="🌸 巡禮同好">🌸 巡禮同好</option>
+              <option value="💿 期待選物店">💿 期待選物店</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 留言內容輸入 -->
+        <div>
+          <label for="visitor-message" class="block text-xs font-medium text-cocoaLight mb-1">想對 Soy 說的話</label>
+          <textarea id="visitor-message" rows="2" maxlength="160" required placeholder="寫下你想分享的心情、推薦的聖地或想看的開箱主題..."
+                    class="w-full px-3.5 py-2.5 bg-white border border-oatmealDark rounded-xl text-sm text-cocoa placeholder:text-cocoaLight/50 focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all resize-none"></textarea>
+        </div>
+
+        <!-- 送出按鈕 -->
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-[11px] text-cocoaLight/80">留言會公開顯示並儲存在雲端資料庫</span>
+          <button type="submit" id="submit-btn"
+                  class="px-5 py-2 bg-caramel hover:bg-caramelDark disabled:opacity-60 text-white text-sm font-bold rounded-xl shadow-sm transition-all flex items-center gap-2 active:scale-95">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            送出留言
+          </button>
+        </div>
+      </form>
+
+      <!-- 留言列表容器 -->
+      <div id="guestbook-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+        <!-- 留言卡片會由 JavaScript 動態渲染於此 -->
+      </div>
+    </section>
+
+    <!-- 頁尾版權 -->
+    <footer class="text-center text-xs text-cocoaLight/80 pt-2 pb-6 space-y-1">
+      <p>© 2026 Soy / 小芋薯 · SoyTV 的生活放送</p>
+      <p class="text-[11px]">用影像收藏每一個平凡而閃亮的日子</p>
+    </footer>
+
+  </main>
+
+  <!-- ==========================================
+       商業合作聯絡信箱彈出視窗 (Modal)
+       ========================================== -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/40 backdrop-blur-sm">
+    <div class="bg-cream border border-oatmealDark rounded-3xl max-w-sm w-full p-6 shadow-xl relative animate-fade-in">
+      <button type="button" onclick="closeContactModal()" aria-label="關閉視窗"
+              class="absolute top-4 right-4 w-8 h-8 rounded-full bg-oatmeal hover:bg-oatmealDark text-cocoa flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-2xl bg-caramel/15 text-caramel flex items-center justify-center mb-4">
+        <i class="fa-regular fa-paper-plane text-xl"></i>
+      </div>
+
+      <h3 class="text-lg font-bold text-cocoa">商業合作與聯絡方式</h3>
+      <p class="text-xs sm:text-sm text-cocoaLight mt-1.5 leading-relaxed">
+        歡迎品牌合作、開箱邀約、活動出席或選物交流！來信請簡單說明合作內容與預計檔期。
+      </p>
+
+      <!-- 商業合作聯絡信箱 -->
+      <div class="mt-4 p-3.5 bg-oatmeal rounded-2xl border border-oatmealDark flex items-center justify-between gap-2">
+        <code id="contact-email-text" class="text-xs sm:text-sm font-semibold text-cocoa select-all truncate">
+          h033803035@gmail.com
+        </code>
+        <button type="button" onclick="copyEmail()"
+                class="px-3 py-1.5 bg-caramel hover:bg-caramelDark text-white text-xs font-bold rounded-xl shrink-0 transition-colors flex items-center gap-1.5">
+          <i class="fa-regular fa-copy"></i> 複製
+        </button>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button type="button" onclick="closeContactModal()"
+                class="w-full py-2.5 bg-cocoa text-cream text-sm font-medium rounded-xl hover:bg-cocoa/90 transition-colors">
+          完成
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JavaScript 互動邏輯 (D1 留言板、複製功能、提示框)
+       ========================================== -->
+  <script>
+    // 1. Toast 提示框控制
+    let toastTimeout;
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      const toastIcon = document.getElementById('toast-icon');
+
+      toastMsg.textContent = message;
+      toastIcon.className = isSuccess
+        ? 'fa-solid fa-circle-check text-caramel'
+        : 'fa-solid fa-circle-info text-caramel';
+
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-3');
+      }, 2800);
+    }
+
+    // 2. 預留連結提示
+    function handlePlaceholderLink(event, tipText) {
+      const href = event.currentTarget.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        event.preventDefault();
+        showToast(tipText, false);
+      }
+    }
+
+    // 3. 聯絡信箱 Modal 與剪貼簿複製
+    const contactModal = document.getElementById('contact-modal');
+
+    function openContactModal() {
+      contactModal.classList.remove('hidden');
+      contactModal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      contactModal.classList.add('hidden');
+      contactModal.classList.remove('flex');
+    }
+
+    contactModal.addEventListener('click', (e) => {
+      if (e.target === contactModal) {
+        closeContactModal();
+      }
+    });
+
+    async function copyEmail() {
+      const emailText = document.getElementById('contact-email-text').textContent.trim();
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(emailText);
+        } else {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = emailText;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+        showToast('已複製合作信箱：' + emailText);
+      } catch {
+        showToast('請手動選取複製信箱喔！', false);
+      }
+    }
+
+    // 4. 訪客留言板 (Cloudflare D1 API)
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = String(str ?? '');
+      return div.innerHTML;
+    }
+
+    function formatDate(msg) {
+      if (msg.display_date) return msg.display_date;
+      if (!msg.created_at) return '';
+      const iso = msg.created_at.includes('T')
+        ? msg.created_at
+        : msg.created_at.replace(' ', 'T') + 'Z';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return msg.created_at;
+      const month = d.getMonth() + 1;
+      const day = d.getDate();
+      const hour = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${month}/${day} ${hour}:${min}`;
+    }
+
+    function renderMessages(messages) {
+      const listEl = document.getElementById('guestbook-list');
+      const countEl = document.getElementById('message-count');
+
+      countEl.textContent = `${messages.length} 則留言`;
+      listEl.innerHTML = '';
+
+      if (messages.length === 0) {
+        listEl.innerHTML = '<p class="text-center text-xs text-cocoaLight py-6">目前還沒有留言，成為第一個打招呼的人吧 ✨</p>';
+        return;
+      }
+
+      messages.forEach((msg) => {
+        const card = document.createElement('article');
+        card.className = 'bg-cream border border-oatmealDark rounded-2xl p-4 animate-fade-in relative';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-sm text-cocoa">${escapeHTML(msg.name)}</span>
+              <span class="px-2.5 py-0.5 bg-oatmeal text-cocoa text-[11px] font-medium rounded-full border border-oatmealDark/70">
+                ${escapeHTML(msg.mood)}
+              </span>
+            </div>
+            <span class="text-[11px] text-cocoaLight/80 shrink-0">${escapeHTML(formatDate(msg))}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-cocoa/90 leading-relaxed break-words">
+            ${escapeHTML(msg.message)}
+          </p>
+        `;
+
+        listEl.appendChild(card);
+      });
+    }
+
+    async function loadMessages() {
+      const countEl = document.getElementById('message-count');
+      try {
+        const res = await fetch('/api/messages');
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || '讀取失敗');
+        }
+        renderMessages(data.messages);
+      } catch {
+        countEl.textContent = '暫時無法載入';
+        document.getElementById('guestbook-list').innerHTML =
+          '<p class="text-center text-xs text-cocoaLight py-6">留言載入失敗，請重新整理試試看。</p>';
+      }
+    }
+
+    document.getElementById('guestbook-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('visitor-name');
+      const moodInput = document.getElementById('visitor-mood');
+      const msgInput = document.getElementById('visitor-message');
+      const submitBtn = document.getElementById('submit-btn');
+
+      const name = nameInput.value.trim();
+      const mood = moodInput.value;
+      const message = msgInput.value.trim();
+
+      if (!name || !message) return;
+
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch('/api/messages', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ name, mood, message }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || '留言送出失敗，請再試一次。', false);
+          return;
+        }
+        msgInput.value = '';
+        showToast('留言已成功貼上留言板 ✨');
+        await loadMessages();
+      } catch {
+        showToast('網路連線不穩，留言送出失敗。', false);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', loadMessages);
+  </script>
 </body>
 </html>

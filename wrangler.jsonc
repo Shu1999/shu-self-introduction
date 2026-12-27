@@ -1,7 +1,15 @@
 {
   "name": "shu-self-introduction",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shu-self-introduction-db",
+      "database_id": "df49ef43-e470-459d-9047-e3c39b7df120"
+    }
+  ]
 }
