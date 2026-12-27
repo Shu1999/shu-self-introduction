@@ -1,0 +1,36 @@
+# 環境變數與機密（含 Cloudflare 本地秘密變數）
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# 密碼、金鑰、憑證、API key
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*secret*
+*credential*
+*apikey*
+*api_key*
+*api-key*
+*password*
+id_rsa*
+id_ed25519*
+
+# 套件與建置產物
+node_modules/
+dist/
+build/
+.cache/
+
+# Cloudflare 本地暫存與本地資料庫
+.wrangler/
+
+# 系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

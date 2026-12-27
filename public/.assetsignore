@@ -1,0 +1,43 @@
+# 環境變數與機密（含 Cloudflare 本地秘密變數）
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# 密碼、金鑰、憑證、API key
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*secret*
+*credential*
+*apikey*
+*api_key*
+*api-key*
+*password*
+id_rsa*
+id_ed25519*
+
+# 套件、版本控制、設定與文件（避免被當成靜態檔案公開）
+node_modules
+node_modules/**
+.git
+.git/**
+.gitignore
+.assetsignore
+.wrangler
+.wrangler/**
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+src
+src/**
+
+# 系統與日誌
+.DS_Store
+Thumbs.db
+*.log
